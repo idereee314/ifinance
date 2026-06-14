@@ -1,0 +1,1 @@
+{ "app": { "name": "Personal CFO" }, "nav": { "dashboard": "Dashboard", "income": "Income", "expenses": "Expenses", "businesses": "Businesses", "analytics": "Analytics", "settings": "Settings" }, "auth": { "login": "Login", "logout": "Logout", "register": "Register" } }
