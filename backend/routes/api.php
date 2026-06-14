@@ -15,11 +15,9 @@ Route::post('/auth/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
-    
     Route::apiResource('businesses', BusinessController::class);
     Route::apiResource('categories', CategoryController::class)->except(['show']);
     Route::apiResource('income', IncomeController::class)->parameters(['income' => 'income']);
     Route::apiResource('expenses', ExpenseController::class);
     Route::get('dashboard', [DashboardController::class, 'index']);
-
 });

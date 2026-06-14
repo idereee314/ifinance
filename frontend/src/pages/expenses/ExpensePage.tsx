@@ -91,12 +91,16 @@ export default function ExpensePage() {
             <option value="">— Category —</option>
             {categories?.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
-          <input
-            className="col-span-2 text-sm"
-            type="file"
-            accept="image/*"
-            onChange={(e) => setReceipt(e.target.files?.[0] ?? null)}
-          />
+          <div className="col-span-2 space-y-1">
+            <label className="text-xs text-muted-foreground">Баримтын зураг (заавал биш)</label>
+            <input
+              className="block w-full text-sm text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-1.5 file:text-sm file:text-foreground hover:file:bg-accent/70"
+              type="file"
+              accept="image/*"
+              onChange={(e) => setReceipt(e.target.files?.[0] ?? null)}
+            />
+            {receipt && <p className="text-xs text-emerald-500">✓ {receipt.name}</p>}
+          </div>
           <button
             className="col-span-2 rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground"
             disabled={create.isPending}

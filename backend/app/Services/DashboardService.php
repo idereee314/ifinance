@@ -8,15 +8,15 @@ class DashboardService
 {
     public function getSummary(User $user, string $from, string $to): array
     {
-        $income = $user->incomes()
+        $income = (int) $user->incomes()
             ->whereBetween('date', [$from, $to])
             ->sum('amount');
 
-        $expenses = $user->expenses()
+        $expenses = (int) $user->expenses()
             ->whereBetween('date', [$from, $to])
             ->sum('amount');
 
-        $recurringIncome = $user->incomes()
+        $recurringIncome = (int) $user->incomes()
             ->whereBetween('date', [$from, $to])
             ->where('is_recurring', true)
             ->sum('amount');
@@ -30,9 +30,9 @@ class DashboardService
                 'id' => $b->id,
                 'name' => $b->name,
                 'type' => $b->type,
-                'income' => $b->incomes->sum('amount'),
-                'expenses' => $b->expenses->sum('amount'),
-                'profit' => $b->incomes->sum('amount') - $b->expenses->sum('amount'),
+                'income' => (int) $b->incomes->sum('amount'),
+                'expenses' => (int) $b->expenses->sum('amount'),
+                'profit' => (int) $b->incomes->sum('amount') - (int) $b->expenses->sum('amount'),
             ])
             ->sortByDesc('profit')
             ->values();
@@ -69,9 +69,9 @@ class DashboardService
 
         return $months->map(fn($m) => [
             'month' => $m,
-            'income' => $incomes[$m] ?? 0,
-            'expenses' => $expenses[$m] ?? 0,
-            'profit' => ($incomes[$m] ?? 0) - ($expenses[$m] ?? 0),
+            'income' => (int) ($incomes[$m] ?? 0),
+            'expenses' => (int) ($expenses[$m] ?? 0),
+            'profit' => (int) ($incomes[$m] ?? 0) - (int) ($expenses[$m] ?? 0),
         ])->values()->toArray();
     }
 }

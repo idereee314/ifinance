@@ -1,1 +1,1 @@
-{ "app": { "name": "Хувийн CFO" }, "nav": { "dashboard": "Хяналтын самбар", "income": "Орлого", "expenses": "Зарлага", "businesses": "Бизнес", "analytics": "Шинжилгээ", "settings": "Тохиргоо" }, "auth": { "login": "Нэвтрэх", "logout": "Гарах", "register": "Бүртгүүлэх" } }
+{ "app": { "name": "Хувийн CFO" }, "nav": { "dashboard": "Хяналтын самбар", "income": "Орлого", "expenses": "Зарлага", "businesses": "Бизнес", "categories": "Ангилал", "analytics": "Шинжилгээ", "settings": "Тохиргоо" }, "auth": { "login": "Нэвтрэх", "logout": "Гарах", "register": "Бүртгүүлэх" } }
